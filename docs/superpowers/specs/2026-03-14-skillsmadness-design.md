@@ -11,6 +11,7 @@ SkillsMadness is a web application for visually managing AI agent skill ecosyste
 ## 2. Core Problem
 
 Skills are Markdown files (SKILL.md) with YAML frontmatter, scattered across:
+
 - **Source repos** (e.g., `~/AI/AllTheSkillsAllTheAgents/skills/`) — where skills are authored
 - **Global tool dirs** (`~/.claude/skills/`, `~/.cursor/skills-cursor/`) — where Claude Code and Cursor read them
 - **Project-level dirs** (`.claude/skills/` in individual repos) — scoped to a project
@@ -20,17 +21,19 @@ Managing this requires manual `ln -s` commands, no visibility into what's linked
 
 ## 3. Tech Stack
 
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| Frontend | React 18, TypeScript, Vite | Fast dev, modern tooling |
-| Graph visualization | D3.js (d3-force for layout) | Flexible, proven for force-directed and clustered graphs |
-| UI styling | Tailwind CSS | Utility-first, fast iteration |
-| Backend | Express.js, TypeScript | Simple, well-understood, good for API routes |
-| Database | SQLite via better-sqlite3 | Synchronous, no server process, fast reads |
-| File watching | chokidar | Cross-platform filesystem watching |
-| YAML parsing | gray-matter | Parse SKILL.md frontmatter |
-| WebSocket | ws | Native WebSocket protocol (no socket.io); frontend uses browser `new WebSocket()` |
-| Package management | npm workspaces | Monorepo with `packages/frontend` and `packages/backend` |
+
+| Layer               | Technology                  | Rationale                                                                         |
+| ------------------- | --------------------------- | --------------------------------------------------------------------------------- |
+| Frontend            | React 18, TypeScript, Vite  | Fast dev, modern tooling                                                          |
+| Graph visualization | D3.js (d3-force for layout) | Flexible, proven for force-directed and clustered graphs                          |
+| UI styling          | Tailwind CSS                | Utility-first, fast iteration                                                     |
+| Backend             | Express.js, TypeScript      | Simple, well-understood, good for API routes                                      |
+| Database            | SQLite via better-sqlite3   | Synchronous, no server process, fast reads                                        |
+| File watching       | chokidar                    | Cross-platform filesystem watching                                                |
+| YAML parsing        | gray-matter                 | Parse SKILL.md frontmatter                                                        |
+| WebSocket           | ws                          | Native WebSocket protocol (no socket.io); frontend uses browser `new WebSocket()` |
+| Package management  | npm workspaces              | Monorepo with `packages/frontend` and `packages/backend`                          |
+
 
 ## 4. Architecture
 
@@ -128,7 +131,8 @@ interface Skill {
   category: string;              // roles, meta, workflows, contracts, standalone
 
   // Relationship fields
-  composes_with: string[];       // skill names
+  composes_wit
+h: string[];       // skill names
   spawned_by: string[];          // skill names
 
   // Ownership fields
@@ -368,14 +372,16 @@ Using D3's `d3-force` with custom forces:
 
 ### 8.2 Visual Encoding
 
-| Element | Encoding |
-|---------|----------|
-| Node size | Base 20px, +4px per connection (more connected = larger) |
-| Node color | By category: roles=#10b981, meta=#f59e0b, workflows=#c084fc, contracts=#4a9eff |
-| Node border | Sync status: green=synced, yellow=stale, red=missing, none=not tracked |
-| Cluster background | Soft transparent fill matching category color |
-| Edge style | Solid for spawned_by, dashed for composes_with |
-| Edge color | Inherit from source node, 30% opacity |
+
+| Element            | Encoding                                                                       |
+| ------------------ | ------------------------------------------------------------------------------ |
+| Node size          | Base 20px, +4px per connection (more connected = larger)                       |
+| Node color         | By category: roles=#10b981, meta=#f59e0b, workflows=#c084fc, contracts=#4a9eff |
+| Node border        | Sync status: green=synced, yellow=stale, red=missing, none=not tracked         |
+| Cluster background | Soft transparent fill matching category color                                  |
+| Edge style         | Solid for spawned_by, dashed for composes_with                                 |
+| Edge color         | Inherit from source node, 30% opacity                                          |
+
 
 ### 8.3 Interactions
 
@@ -407,6 +413,7 @@ Table/list of all skills with sortable columns: name, type, category, version, s
 ### 9.3 Sync Dashboard View
 
 Two-column layout:
+
 - Left: Global targets (`~/.claude/skills/`, `~/.cursor/`) with sync health bars
 - Right: Per-skill sync matrix showing which skills are linked where
 
@@ -422,9 +429,9 @@ Given a source directory, the scanner:
 2. Follows symlinks to determine the real source path
 3. Parses YAML frontmatter using gray-matter
 4. Infers `source_format` from frontmatter fields:
-   - Has `version`, `owns`, `allowed_tools` → `claude`
-   - Has `disable-model-invocation` or minimal fields → `cursor`
-   - Otherwise → `unknown`
+  - Has `version`, `owns`, `allowed_tools` → `claude`
+  - Has `disable-model-invocation` or minimal fields → `cursor`
+  - Otherwise → `unknown`
 5. Computes MD5 content hash for drift detection
 6. Upserts into SQLite index
 
@@ -441,6 +448,7 @@ For each configured global target (e.g., `~/.claude/skills/`):
 ### 10.3 File Watching
 
 chokidar watches all configured source directories for:
+
 - `add`/`change` on `SKILL.md` files → re-parse, re-index, emit WebSocket event
 - `unlink` on `SKILL.md` files → remove from index, emit event
 - Debounce 500ms to batch rapid changes
@@ -481,33 +489,30 @@ npm start            # serves built frontend from Express static + API
 ## 13. Key Design Decisions
 
 1. **Filesystem is source of truth** — the SQLite index is a read cache that can be rebuilt from disk at any time. Never write to the filesystem except for symlink operations.
-
 2. **Symlinks over copies** — default sync method is symlink. Copies are supported but discouraged (drift risk).
-
 3. **No authentication** — this is a local-only tool. The API server binds to localhost only.
-
 4. **Monorepo with npm workspaces** — frontend and backend share types through a `shared/` package, single `npm install`.
-
 5. **D3 over a graph library** — more control for the specific clustered layout we need. Libraries like react-flow are optimized for flowcharts, not force-directed cluster graphs.
-
 6. **WebSocket for live updates** — file watcher pushes changes to frontend in real-time, no polling.
-
 7. **Content hashing for drift detection** — MD5 of file content, compared between source and target to detect stale copies.
 
 ## 14. File Ownership (for orchestrator agent assignment)
 
-| File/Directory | Owner | Notes |
-|---------------|-------|-------|
-| `shared/types.ts` | Backend agent | Creates first; defines all shared interfaces. Frontend imports via `@skillsmadness/shared`. |
-| `shared/package.json`, `shared/tsconfig.json` | Backend agent | Workspace package config |
-| `packages/frontend/src/types/index.ts` | Frontend agent | Frontend-only types (e.g., UI state). Imports and re-exports from `@skillsmadness/shared` as needed. |
-| `packages/backend/src/types/index.ts` | Backend agent | Backend-only types (e.g., raw DB row shapes). NOT duplicates of shared types. |
-| `packages/frontend/**` | Frontend agent | All React components, hooks, styles, Vite config |
-| `packages/backend/**` | Backend agent | All Express routes, services, DB layer |
-| `package.json` (root) | Backend agent | Workspace config, scripts |
-| `scripts/dev.sh` | Backend agent | Dev startup script |
+
+| File/Directory                                | Owner          | Notes                                                                                                |
+| --------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------- |
+| `shared/types.ts`                             | Backend agent  | Creates first; defines all shared interfaces. Frontend imports via `@skillsmadness/shared`.          |
+| `shared/package.json`, `shared/tsconfig.json` | Backend agent  | Workspace package config                                                                             |
+| `packages/frontend/src/types/index.ts`        | Frontend agent | Frontend-only types (e.g., UI state). Imports and re-exports from `@skillsmadness/shared` as needed. |
+| `packages/backend/src/types/index.ts`         | Backend agent  | Backend-only types (e.g., raw DB row shapes). NOT duplicates of shared types.                        |
+| `packages/frontend/`**                        | Frontend agent | All React components, hooks, styles, Vite config                                                     |
+| `packages/backend/**`                         | Backend agent  | All Express routes, services, DB layer                                                               |
+| `package.json` (root)                         | Backend agent  | Workspace config, scripts                                                                            |
+| `scripts/dev.sh`                              | Backend agent  | Dev startup script                                                                                   |
+
 
 **Import convention:** Both packages import shared types as:
+
 ```typescript
 import type { Skill, Source, GraphData } from '@skillsmadness/shared';
 ```
@@ -526,3 +531,4 @@ import type { Skill, Source, GraphData } from '@skillsmadness/shared';
 10. List view shows all skills in a searchable, sortable table
 11. Search/filter works across both graph and list views
 12. App handles the user's actual skill ecosystem (~30 skills, 2 global targets, 1 source repo)
+
