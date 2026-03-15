@@ -1,0 +1,185 @@
+<h2>Main app layout — how should you navigate your skill ecosystem?</h2>
+<p class="subtitle">This is the primary workspace you'll live in</p>
+
+<div class="cards">
+  <div class="card" data-choice="explorer" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f0f1a; padding: 0; min-height: 200px; overflow: hidden;">
+      <!-- VS Code-like layout -->
+      <div style="display: flex; height: 200px; font-family: system-ui; font-size: 11px;">
+        <!-- Sidebar -->
+        <div style="width: 45px; background: #1e1e2e; display: flex; flex-direction: column; align-items: center; padding-top: 12px; gap: 14px;">
+          <div style="width: 22px; height: 22px; border-radius: 4px; background: #4a9eff; opacity: 0.9;" title="Graph"></div>
+          <div style="width: 22px; height: 22px; border-radius: 4px; background: #333; opacity: 0.5;" title="Skills"></div>
+          <div style="width: 22px; height: 22px; border-radius: 4px; background: #333; opacity: 0.5;" title="Sync"></div>
+          <div style="width: 22px; height: 22px; border-radius: 4px; background: #333; opacity: 0.5;" title="Sources"></div>
+        </div>
+        <!-- Tree panel -->
+        <div style="width: 160px; background: #16162a; border-right: 1px solid #2a2a40; padding: 8px; color: #888;">
+          <div style="color: #aaa; font-weight: 600; margin-bottom: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Explorer</div>
+          <div style="color: #10b981; margin-bottom: 3px;">▼ roles/</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #ccc;">backend-agent</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #ccc; background: #4a9eff22; border-radius: 3px; padding: 2px 4px 2px 14px;">frontend-agent</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #888;">qe-agent</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #888;">security-agent</div>
+          <div style="color: #f59e0b; margin-top: 4px; margin-bottom: 3px;">▼ meta/</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #888;">skill-audit</div>
+          <div style="padding-left: 14px; margin-bottom: 2px; color: #888;">skill-writer</div>
+          <div style="color: #c084fc; margin-top: 4px; margin-bottom: 3px;">▶ workflows/</div>
+          <div style="color: #4a9eff; margin-top: 4px; margin-bottom: 3px;">▶ contracts/</div>
+        </div>
+        <!-- Main content -->
+        <div style="flex: 1; background: #0f0f1a; padding: 12px; color: #ccc;">
+          <div style="display: flex; gap: 8px; margin-bottom: 10px; border-bottom: 1px solid #2a2a40; padding-bottom: 8px;">
+            <span style="color: #4a9eff; border-bottom: 2px solid #4a9eff; padding-bottom: 6px; font-size: 10px;">Detail</span>
+            <span style="color: #666; padding-bottom: 6px; font-size: 10px;">SKILL.md</span>
+            <span style="color: #666; padding-bottom: 6px; font-size: 10px;">Sync</span>
+          </div>
+          <div style="font-size: 13px; font-weight: 600; margin-bottom: 6px;">frontend-agent</div>
+          <div style="font-size: 9px; color: #888; margin-bottom: 8px;">v1.0.0 · role · spawned by orchestrator</div>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <span style="background: #10b98133; color: #10b981; padding: 2px 6px; border-radius: 3px; font-size: 9px;">synced</span>
+            <span style="background: #4a9eff22; color: #4a9eff; padding: 2px 6px; border-radius: 3px; font-size: 9px;">claude</span>
+            <span style="background: #f59e0b22; color: #f59e0b; padding: 2px 6px; border-radius: 3px; font-size: 9px;">cursor</span>
+          </div>
+          <div style="font-size: 9px; color: #666; margin-bottom: 4px;">COMPOSES WITH</div>
+          <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+            <span style="background: #222; padding: 2px 6px; border-radius: 3px; font-size: 9px; color: #aaa;">backend-agent</span>
+            <span style="background: #222; padding: 2px 6px; border-radius: 3px; font-size: 9px; color: #aaa;">qe-agent</span>
+            <span style="background: #222; padding: 2px 6px; border-radius: 3px; font-size: 9px; color: #aaa;">contract-author</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A. IDE-Style Explorer</h3>
+      <p>Left sidebar tree (like VS Code), main panel shows detail/preview/sync status. Familiar, fast, keyboard-friendly. Graph view is one of the sidebar tabs.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="graphfirst" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f0f1a; padding: 0; min-height: 200px; overflow: hidden;">
+      <!-- Graph-first layout -->
+      <div style="display: flex; height: 200px; font-family: system-ui; font-size: 11px;">
+        <!-- Full graph area -->
+        <div style="flex: 1; background: #0f0f1a; position: relative;">
+          <!-- Top bar -->
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #2a2a40;">
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <span style="color: #ccc; font-weight: 600; font-size: 12px;">SkillsMadness</span>
+              <input style="background: #1e1e2e; border: 1px solid #333; color: #888; padding: 3px 8px; border-radius: 4px; font-size: 9px; width: 140px;" placeholder="Search skills..." />
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <span style="background: #10b98133; color: #10b981; padding: 2px 8px; border-radius: 3px; font-size: 9px;">Graph</span>
+              <span style="background: #222; color: #888; padding: 2px 8px; border-radius: 3px; font-size: 9px;">List</span>
+              <span style="background: #222; color: #888; padding: 2px 8px; border-radius: 3px; font-size: 9px;">Sync</span>
+            </div>
+          </div>
+          <!-- Graph mockup -->
+          <svg width="100%" height="160" viewBox="0 0 350 160" style="padding: 8px;">
+            <rect x="15" y="5" width="100" height="70" rx="6" fill="#10b981" opacity="0.08" stroke="#10b981" stroke-width="0.5" opacity="0.2"/>
+            <text x="22" y="18" fill="#10b981" font-size="7" opacity="0.5">roles</text>
+            <rect x="30" y="25" width="50" height="16" rx="3" fill="#10b981" opacity="0.6"/>
+            <text x="55" y="36" text-anchor="middle" fill="white" font-size="7">backend</text>
+            <rect x="30" y="46" width="50" height="16" rx="3" fill="#10b981" opacity="0.9" stroke="#fff" stroke-width="1"/>
+            <text x="55" y="57" text-anchor="middle" fill="white" font-size="7">frontend</text>
+
+            <rect x="130" y="40" width="80" height="26" rx="5" fill="#4a9eff" opacity="0.8"/>
+            <text x="170" y="57" text-anchor="middle" fill="white" font-size="8" font-weight="bold">orchestrator</text>
+
+            <rect x="240" y="10" width="95" height="55" rx="6" fill="#f59e0b" opacity="0.08" stroke="#f59e0b" stroke-width="0.5"/>
+            <text x="248" y="23" fill="#f59e0b" font-size="7" opacity="0.5">meta</text>
+            <rect x="255" y="30" width="55" height="14" rx="3" fill="#f59e0b" opacity="0.6"/>
+            <text x="283" y="40" text-anchor="middle" fill="white" font-size="6">skill-audit</text>
+            <rect x="255" y="48" width="55" height="14" rx="3" fill="#f59e0b" opacity="0.6"/>
+            <text x="283" y="58" text-anchor="middle" fill="white" font-size="6">skill-writer</text>
+
+            <line x1="130" y1="53" x2="80" y2="33" stroke="#4a9eff" stroke-width="1" opacity="0.3"/>
+            <line x1="130" y1="53" x2="80" y2="54" stroke="#4a9eff" stroke-width="1" opacity="0.3"/>
+            <line x1="210" y1="53" x2="255" y2="37" stroke="#4a9eff" stroke-width="1" opacity="0.3"/>
+          </svg>
+        </div>
+        <!-- Right detail panel (slide-in) -->
+        <div style="width: 170px; background: #16162a; border-left: 1px solid #2a2a40; padding: 10px; color: #ccc;">
+          <div style="font-size: 12px; font-weight: 600; margin-bottom: 4px;">frontend-agent</div>
+          <div style="font-size: 8px; color: #666; margin-bottom: 8px;">v1.0.0 · role</div>
+          <div style="font-size: 9px; color: #aaa; margin-bottom: 8px; line-height: 1.4;">Build user interfaces, client-side state, and presentation layers...</div>
+          <div style="font-size: 8px; color: #666; margin-bottom: 4px; text-transform: uppercase;">Sync Status</div>
+          <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block;"></span>
+            <span style="font-size: 9px; color: #aaa;">~/.claude ✓</span>
+          </div>
+          <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+            <span style="font-size: 9px; color: #aaa;">~/.cursor (stale)</span>
+          </div>
+          <div style="font-size: 8px; color: #666; margin-bottom: 4px; text-transform: uppercase;">Owns</div>
+          <div style="font-size: 9px; color: #888; font-family: monospace;">src/components/</div>
+          <div style="font-size: 9px; color: #888; font-family: monospace;">src/pages/</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B. Graph-First with Slide-In Detail (Recommended)</h3>
+      <p>The cluster graph IS the main view. Click a node → detail panel slides in from right. Top bar for search/filters and view switching (Graph | List | Sync). The graph is always visible — you navigate by exploring it.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="dashboard" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #0f0f1a; padding: 0; min-height: 200px; overflow: hidden;">
+      <!-- Dashboard layout -->
+      <div style="height: 200px; font-family: system-ui; font-size: 11px;">
+        <!-- Top nav -->
+        <div style="display: flex; gap: 16px; padding: 8px 16px; border-bottom: 1px solid #2a2a40; background: #16162a;">
+          <span style="color: #4a9eff; font-weight: 600; font-size: 12px;">SkillsMadness</span>
+          <span style="color: #ccc; border-bottom: 2px solid #4a9eff; padding-bottom: 6px; font-size: 10px;">Dashboard</span>
+          <span style="color: #666; font-size: 10px;">Skills</span>
+          <span style="color: #666; font-size: 10px;">Graph</span>
+          <span style="color: #666; font-size: 10px;">Sync</span>
+          <span style="color: #666; font-size: 10px;">Sources</span>
+        </div>
+        <!-- Dashboard grid -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 10px; height: 160px;">
+          <div style="background: #1e1e2e; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; color: #888; text-transform: uppercase; margin-bottom: 4px;">Total Skills</div>
+            <div style="font-size: 24px; color: #4a9eff; font-weight: 700;">31</div>
+            <div style="font-size: 8px; color: #666; margin-top: 4px;">9 roles · 6 meta · 4 workflows</div>
+          </div>
+          <div style="background: #1e1e2e; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; color: #888; text-transform: uppercase; margin-bottom: 4px;">Sync Status</div>
+            <div style="font-size: 24px; color: #10b981; font-weight: 700;">23</div>
+            <div style="font-size: 8px; color: #f59e0b; margin-top: 4px;">3 stale · 5 unlinked</div>
+          </div>
+          <div style="background: #1e1e2e; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; color: #888; text-transform: uppercase; margin-bottom: 4px;">Sources</div>
+            <div style="font-size: 24px; color: #c084fc; font-weight: 700;">4</div>
+            <div style="font-size: 8px; color: #666; margin-top: 4px;">2 repos · 2 globals</div>
+          </div>
+          <div style="background: #1e1e2e; border-radius: 6px; padding: 10px; grid-column: span 2;">
+            <div style="font-size: 9px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Recent Changes</div>
+            <div style="font-size: 9px; color: #aaa; margin-bottom: 3px;">⬤ <span style="color:#10b981">backend-agent</span> updated 2h ago</div>
+            <div style="font-size: 9px; color: #aaa; margin-bottom: 3px;">⬤ <span style="color:#f59e0b">new-skill</span> added, not synced</div>
+            <div style="font-size: 9px; color: #aaa;">⬤ <span style="color:#ef4444">old-skill</span> deleted from source</div>
+          </div>
+          <div style="background: #1e1e2e; border-radius: 6px; padding: 10px;">
+            <div style="font-size: 9px; color: #888; text-transform: uppercase; margin-bottom: 6px;">Mini Graph</div>
+            <svg width="100%" height="50" viewBox="0 0 100 50">
+              <circle cx="50" cy="25" r="8" fill="#4a9eff" opacity="0.7"/>
+              <circle cx="25" cy="15" r="5" fill="#10b981" opacity="0.6"/>
+              <circle cx="75" cy="15" r="5" fill="#10b981" opacity="0.6"/>
+              <circle cx="30" cy="40" r="5" fill="#f59e0b" opacity="0.6"/>
+              <circle cx="70" cy="40" r="5" fill="#c084fc" opacity="0.6"/>
+              <line x1="50" y1="25" x2="25" y2="15" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
+              <line x1="50" y1="25" x2="75" y2="15" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
+              <line x1="50" y1="25" x2="30" y2="40" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
+              <line x1="50" y1="25" x2="70" y2="40" stroke="#4a9eff" stroke-width="0.5" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C. Dashboard with Tab Navigation</h3>
+      <p>Overview dashboard as home page with stats, recent changes, sync health. Separate tabs for Graph, Skills list, Sync management, Sources config. More traditional but the graph is buried in a tab instead of being front and center.</p>
+    </div>
+  </div>
+</div>

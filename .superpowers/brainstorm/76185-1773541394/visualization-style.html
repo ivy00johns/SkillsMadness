@@ -1,0 +1,132 @@
+<h2>How should skill relationships be visualized?</h2>
+<p class="subtitle">The core differentiator — how you see and navigate your skill ecosystem</p>
+
+<div class="cards">
+  <div class="card" data-choice="graph" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #1a1a2e; padding: 24px; min-height: 220px; position: relative; overflow: hidden;">
+      <!-- Force-directed graph mockup -->
+      <svg width="100%" height="200" viewBox="0 0 400 200">
+        <!-- Edges -->
+        <line x1="200" y1="80" x2="100" y2="40" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="80" x2="300" y2="50" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="80" x2="150" y2="150" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="80" x2="280" y2="140" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="80" x2="80" y2="120" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="200" y1="80" x2="320" y2="120" stroke="#4a9eff" stroke-width="1.5" opacity="0.4"/>
+        <line x1="100" y1="40" x2="150" y2="150" stroke="#ff6b9d" stroke-width="1" opacity="0.3"/>
+        <line x1="300" y1="50" x2="280" y2="140" stroke="#ff6b9d" stroke-width="1" opacity="0.3"/>
+        <line x1="150" y1="150" x2="80" y2="120" stroke="#c084fc" stroke-width="1" opacity="0.3"/>
+        <line x1="280" y1="140" x2="320" y2="120" stroke="#c084fc" stroke-width="1" opacity="0.3"/>
+        <!-- Nodes -->
+        <circle cx="200" cy="80" r="22" fill="#4a9eff" opacity="0.9"/>
+        <text x="200" y="84" text-anchor="middle" fill="white" font-size="8" font-weight="bold">orchestrator</text>
+        <circle cx="100" cy="40" r="16" fill="#10b981" opacity="0.8"/>
+        <text x="100" y="44" text-anchor="middle" fill="white" font-size="7">backend</text>
+        <circle cx="300" cy="50" r="16" fill="#10b981" opacity="0.8"/>
+        <text x="300" y="54" text-anchor="middle" fill="white" font-size="7">frontend</text>
+        <circle cx="150" cy="150" r="14" fill="#f59e0b" opacity="0.8"/>
+        <text x="150" y="154" text-anchor="middle" fill="white" font-size="7">qe-agent</text>
+        <circle cx="280" cy="140" r="14" fill="#f59e0b" opacity="0.8"/>
+        <text x="280" y="144" text-anchor="middle" fill="white" font-size="7">security</text>
+        <circle cx="80" cy="120" r="12" fill="#c084fc" opacity="0.8"/>
+        <text x="80" y="124" text-anchor="middle" fill="white" font-size="6">contract</text>
+        <circle cx="320" cy="120" r="12" fill="#c084fc" opacity="0.8"/>
+        <text x="320" y="124" text-anchor="middle" fill="white" font-size="6">infra</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>A. Force-Directed Graph</h3>
+      <p>Interactive node graph like a constellation. Nodes = skills, edges = relationships (composes_with, spawned_by). Zoom, pan, click to inspect. Clusters form naturally by category. Think: VS Code extension dependency graph.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="mindmap" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #1a1a2e; padding: 24px; min-height: 220px; position: relative;">
+      <!-- Mind map mockup -->
+      <svg width="100%" height="200" viewBox="0 0 400 200">
+        <!-- Central node -->
+        <rect x="155" y="75" width="90" height="30" rx="15" fill="#4a9eff"/>
+        <text x="200" y="95" text-anchor="middle" fill="white" font-size="10" font-weight="bold">Skills</text>
+        <!-- Branches -->
+        <path d="M155 90 Q120 90 100 50" stroke="#10b981" stroke-width="2" fill="none"/>
+        <path d="M155 90 Q120 90 80 110" stroke="#f59e0b" stroke-width="2" fill="none"/>
+        <path d="M155 90 Q120 90 90 160" stroke="#c084fc" stroke-width="2" fill="none"/>
+        <path d="M245 90 Q280 90 310 45" stroke="#10b981" stroke-width="2" fill="none"/>
+        <path d="M245 90 Q280 90 320 110" stroke="#f59e0b" stroke-width="2" fill="none"/>
+        <path d="M245 90 Q280 90 310 165" stroke="#c084fc" stroke-width="2" fill="none"/>
+        <!-- Leaf nodes -->
+        <rect x="50" y="35" width="55" height="22" rx="11" fill="#10b981" opacity="0.8"/>
+        <text x="78" y="50" text-anchor="middle" fill="white" font-size="8">roles</text>
+        <rect x="30" y="100" width="55" height="22" rx="11" fill="#f59e0b" opacity="0.8"/>
+        <text x="58" y="115" text-anchor="middle" fill="white" font-size="8">meta</text>
+        <rect x="40" y="150" width="60" height="22" rx="11" fill="#c084fc" opacity="0.8"/>
+        <text x="70" y="165" text-anchor="middle" fill="white" font-size="8">workflows</text>
+        <rect x="290" y="32" width="65" height="22" rx="11" fill="#10b981" opacity="0.8"/>
+        <text x="322" y="47" text-anchor="middle" fill="white" font-size="8">contracts</text>
+        <rect x="295" y="100" width="65" height="22" rx="11" fill="#f59e0b" opacity="0.8"/>
+        <text x="328" y="115" text-anchor="middle" fill="white" font-size="8">cursor</text>
+        <rect x="280" y="155" width="70" height="22" rx="11" fill="#c084fc" opacity="0.8"/>
+        <text x="315" y="170" text-anchor="middle" fill="white" font-size="8">standalone</text>
+        <!-- Sub-leaves -->
+        <path d="M50 46 Q30 46 25 30" stroke="#10b981" stroke-width="1" fill="none" opacity="0.5"/>
+        <text x="20" y="26" text-anchor="end" fill="#10b981" font-size="7" opacity="0.7">backend-agent</text>
+        <path d="M50 46 Q30 50 20 58" stroke="#10b981" stroke-width="1" fill="none" opacity="0.5"/>
+        <text x="15" y="62" text-anchor="end" fill="#10b981" font-size="7" opacity="0.7">frontend-agent</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>B. Radial Mind Map</h3>
+      <p>Classic mind map radiating from center. Categories branch out, skills are leaves. Collapsible branches. Good for hierarchy but less useful for cross-cutting relationships (composes_with gets lost).</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="hybrid" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #1a1a2e; padding: 24px; min-height: 220px; position: relative;">
+      <!-- Hybrid: grouped clusters with cross-links -->
+      <svg width="100%" height="200" viewBox="0 0 400 200">
+        <!-- Group boxes -->
+        <rect x="20" y="10" width="120" height="85" rx="8" fill="#10b981" opacity="0.1" stroke="#10b981" stroke-width="1" opacity="0.3"/>
+        <text x="30" y="28" fill="#10b981" font-size="9" font-weight="bold" opacity="0.7">Roles</text>
+        <rect x="260" y="10" width="120" height="85" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1" opacity="0.3"/>
+        <text x="270" y="28" fill="#f59e0b" font-size="9" font-weight="bold" opacity="0.7">Meta</text>
+        <rect x="20" y="110" width="120" height="80" rx="8" fill="#c084fc" opacity="0.1" stroke="#c084fc" stroke-width="1" opacity="0.3"/>
+        <text x="30" y="128" fill="#c084fc" font-size="9" font-weight="bold" opacity="0.7">Workflows</text>
+        <!-- Orchestrator in center -->
+        <rect x="160" y="70" width="80" height="30" rx="6" fill="#4a9eff"/>
+        <text x="200" y="89" text-anchor="middle" fill="white" font-size="9" font-weight="bold">orchestrator</text>
+        <!-- Role nodes -->
+        <rect x="35" y="38" width="65" height="20" rx="4" fill="#10b981" opacity="0.7"/>
+        <text x="68" y="52" text-anchor="middle" fill="white" font-size="7">backend</text>
+        <rect x="35" y="64" width="65" height="20" rx="4" fill="#10b981" opacity="0.7"/>
+        <text x="68" y="78" text-anchor="middle" fill="white" font-size="7">frontend</text>
+        <!-- Meta nodes -->
+        <rect x="275" y="38" width="65" height="20" rx="4" fill="#f59e0b" opacity="0.7"/>
+        <text x="308" y="52" text-anchor="middle" fill="white" font-size="7">skill-audit</text>
+        <rect x="275" y="64" width="65" height="20" rx="4" fill="#f59e0b" opacity="0.7"/>
+        <text x="308" y="78" text-anchor="middle" fill="white" font-size="7">skill-writer</text>
+        <!-- Workflow nodes -->
+        <rect x="35" y="138" width="65" height="20" rx="4" fill="#c084fc" opacity="0.7"/>
+        <text x="68" y="152" text-anchor="middle" fill="white" font-size="7">sync-skills</text>
+        <rect x="35" y="164" width="70" height="20" rx="4" fill="#c084fc" opacity="0.7"/>
+        <text x="70" y="178" text-anchor="middle" fill="white" font-size="7">deploy-check</text>
+        <!-- Cross-links from orchestrator -->
+        <line x1="160" y1="85" x2="100" y2="48" stroke="#4a9eff" stroke-width="1.5" opacity="0.4" stroke-dasharray="4,2"/>
+        <line x1="160" y1="85" x2="100" y2="74" stroke="#4a9eff" stroke-width="1.5" opacity="0.4" stroke-dasharray="4,2"/>
+        <line x1="240" y1="85" x2="275" y2="48" stroke="#4a9eff" stroke-width="1.5" opacity="0.4" stroke-dasharray="4,2"/>
+        <line x1="200" y1="100" x2="100" y2="148" stroke="#4a9eff" stroke-width="1.5" opacity="0.4" stroke-dasharray="4,2"/>
+        <!-- Cross-group links -->
+        <path d="M100 48 Q200 20 275 48" stroke="#ff6b9d" stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="3,3"/>
+        <path d="M100 74 Q180 130 100 148" stroke="#ff6b9d" stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="3,3"/>
+        <!-- Legend -->
+        <line x1="270" y1="140" x2="290" y2="140" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="295" y="144" fill="#888" font-size="7">spawned_by</text>
+        <line x1="270" y1="155" x2="290" y2="155" stroke="#ff6b9d" stroke-width="1" stroke-dasharray="3,3"/>
+        <text x="295" y="159" fill="#888" font-size="7">composes_with</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h3>C. Grouped Cluster Graph (Recommended)</h3>
+      <p>Skills grouped by category in soft containers, with cross-cutting relationship lines between groups. Best of both: hierarchy is visible AND you see spawned_by / composes_with connections. Click a skill to see its detail panel. Drag to rearrange.</p>
+    </div>
+  </div>
+</div>
