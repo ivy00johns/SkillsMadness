@@ -29,6 +29,7 @@ Managing this requires manual `ln -s` commands, no visibility into what's linked
 | Database | SQLite via better-sqlite3 | Synchronous, no server process, fast reads |
 | File watching | chokidar | Cross-platform filesystem watching |
 | YAML parsing | gray-matter | Parse SKILL.md frontmatter |
+| WebSocket | ws | Native WebSocket protocol (no socket.io); frontend uses browser `new WebSocket()` |
 | Package management | npm workspaces | Monorepo with `packages/frontend` and `packages/backend` |
 
 ## 4. Architecture
@@ -105,9 +106,10 @@ skillsmadness/
 │       │       └── paths.ts                   # Path resolution helpers
 │       ├── tsconfig.json
 │       └── package.json
-├── shared/                       # Shared types between frontend and backend
-│   ├── types.ts                  # API response types, skill model
-│   └── package.json
+├── shared/                       # Shared types — package name: @skillsmadness/shared
+│   ├── types.ts                  # All shared interfaces: Skill, Source, SyncTarget, GraphData, API responses
+│   ├── package.json              # { "name": "@skillsmadness/shared" }
+│   └── tsconfig.json
 └── scripts/
     └── dev.sh                    # Start both frontend and backend
 ```
@@ -172,7 +174,7 @@ interface Source {
   tool: 'claude' | 'cursor' | 'generic';
   enabled: boolean;
   last_scanned: string | null;
-  skill_count: number;
+  skill_count: number;            // computed at query time: SELECT count(*) FROM skills WHERE source_id = ?
 }
 ```
 
@@ -186,7 +188,7 @@ interface GraphData {
 }
 
 interface GraphNode {
-  id: string;                    // skill name
+  id: string;                    // skill.name (NOT skill.id hash) — used as key for edge resolution
   skill: Skill;
   cluster: string;               // category name
   x?: number;
@@ -194,10 +196,14 @@ interface GraphNode {
 }
 
 interface GraphEdge {
-  source: string;
-  target: string;
+  source: string;                // skill name (matches GraphNode.id)
+  target: string;                // skill name (matches GraphNode.id)
   type: 'composes_with' | 'spawned_by';
 }
+
+// NOTE: graphBuilder.ts resolves edges by matching composes_with/spawned_by name
+// strings against GraphNode.id (which is skill.name). Unresolved names (referencing
+// skills not in the current dataset) are silently dropped.
 
 interface GraphCluster {
   id: string;                    // category name
@@ -291,7 +297,11 @@ GET /api/sources
   Response: { sources: Source[] }
 
 POST /api/sources
-  Body: { name: string, path: string, type: string, tool: string }
+  Body: { name: string, path: string, type: string, tool: string, enabled?: boolean }
+  Response: { source: Source }
+
+PATCH /api/sources/:id
+  Body: { name?: string, enabled?: boolean }
   Response: { source: Source }
 
 DELETE /api/sources/:id
@@ -319,7 +329,8 @@ POST /api/sync/unlink
   Response: { success: boolean }
 
 POST /api/sync/bulk
-  Body: { actions: { skill_id: string, target_dir: string, action: 'link' | 'unlink' }[] }
+  Body: { actions: { skill_id: string, target_dir: string, action: 'link' | 'unlink', method?: 'symlink' | 'copy' }[] }
+  // method defaults to 'symlink' for 'link' actions if omitted
   Response: { results: { skill_id: string, success: boolean, error?: string }[] }
 ```
 
@@ -407,7 +418,7 @@ Actions: bulk link/unlink, re-scan sources, detect drift.
 
 Given a source directory, the scanner:
 
-1. Looks for `SKILL.md` files at `<source>/<skill-name>/SKILL.md` (flat) and `<source>/<category>/<skill-name>/SKILL.md` (nested)
+1. Uses glob `**/SKILL.md` with max depth 3 (covers flat `<source>/<skill>/SKILL.md` and nested `<source>/<category>/<skill>/SKILL.md`). Does NOT recurse deeper — node_modules, .git, etc. are excluded via ignore patterns.
 2. Follows symlinks to determine the real source path
 3. Parses YAML frontmatter using gray-matter
 4. Infers `source_format` from frontmatter fields:
@@ -483,7 +494,25 @@ npm start            # serves built frontend from Express static + API
 
 7. **Content hashing for drift detection** — MD5 of file content, compared between source and target to detect stale copies.
 
-## 14. Acceptance Criteria
+## 14. File Ownership (for orchestrator agent assignment)
+
+| File/Directory | Owner | Notes |
+|---------------|-------|-------|
+| `shared/types.ts` | Backend agent | Creates first; defines all shared interfaces. Frontend imports via `@skillsmadness/shared`. |
+| `shared/package.json`, `shared/tsconfig.json` | Backend agent | Workspace package config |
+| `packages/frontend/src/types/index.ts` | Frontend agent | Frontend-only types (e.g., UI state). Imports and re-exports from `@skillsmadness/shared` as needed. |
+| `packages/backend/src/types/index.ts` | Backend agent | Backend-only types (e.g., raw DB row shapes). NOT duplicates of shared types. |
+| `packages/frontend/**` | Frontend agent | All React components, hooks, styles, Vite config |
+| `packages/backend/**` | Backend agent | All Express routes, services, DB layer |
+| `package.json` (root) | Backend agent | Workspace config, scripts |
+| `scripts/dev.sh` | Backend agent | Dev startup script |
+
+**Import convention:** Both packages import shared types as:
+```typescript
+import type { Skill, Source, GraphData } from '@skillsmadness/shared';
+```
+
+## 15. Acceptance Criteria
 
 1. App starts with `npm run dev` and opens in browser
 2. Default sources (Claude global, Cursor) are auto-configured and scanned on first run
