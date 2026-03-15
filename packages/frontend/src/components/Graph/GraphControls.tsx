@@ -1,4 +1,3 @@
-import React from 'react';
 import type { FilterState } from '../../types';
 import { CATEGORY_COLORS } from '@skillsmadness/shared';
 
@@ -11,7 +10,6 @@ interface GraphControlsProps {
 }
 
 const CATEGORIES = Object.keys(CATEGORY_COLORS);
-const TYPES = ['role', 'meta', 'workflow', 'contract', 'orchestrator', 'standalone'];
 const SYNC_STATUSES = ['synced', 'stale', 'missing', 'orphaned'];
 
 const SYNC_COLORS: Record<string, string> = {

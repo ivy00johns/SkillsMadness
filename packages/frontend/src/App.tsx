@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import type { ViewMode } from './types';
 import type { SyncBulkAction } from '@skillsmadness/shared';
 import { AppShell } from './components/Layout/AppShell';
